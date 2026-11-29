@@ -1,0 +1,25 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="reforgedleveling"
+version="1.1.0"
+displayName="Reforged Leveling"
+description='''
+Weapon and armor leveling plus Terraria-style modifiers (Legendary, Godly, Broken...) and reforging. Works on every weapon and armor piece, modded ones included.
+'''
+
+[[dependencies.reforgedleveling]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.reforgedleveling]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.22)"
+ordering="NONE"
+side="BOTH"
