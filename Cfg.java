@@ -19,6 +19,8 @@ public final class Cfg {
     public static final ModConfigSpec.DoubleValue ARMOR_PER_LEVEL;
     public static final ModConfigSpec.DoubleValue TOUGHNESS_PER_LEVEL;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLIST;
+    public static final ModConfigSpec.BooleanValue COMPOUND;
+    public static final ModConfigSpec.DoubleValue MINING_PER_LEVEL;
     public static final ModConfigSpec.BooleanValue ENCHANT_SCALING;
     public static final ModConfigSpec.IntValue ENCHANT_EVERY;
     public static final ModConfigSpec.IntValue ENCHANT_CAP;
@@ -51,6 +53,10 @@ public final class Cfg {
                 .defineInRange("damagePerLevel", 0.5, 0.0, 100.0);
         ARMOR_PER_LEVEL = b.comment("Armor bonus per level, as a fraction of the piece's own armor (0.25 = +25% of base per level).")
                 .defineInRange("armorPerLevel", 0.25, 0.0, 100.0);
+        COMPOUND = b.comment("false: each level adds rate x base (additive, 4 damage at 50% -> level 5 = 14). true: each level multiplies by (1+rate) (4 -> level 5 = 30.4). Compounding explodes at high levels, so lower maxLevel or the rates if you turn it on.")
+                .define("compoundLevels", false);
+        MINING_PER_LEVEL = b.comment("Tools (anything with a mining speed): extra mining speed per level, as a fraction of the tool's own speed, same additive/compound rule as damage.")
+                .defineInRange("miningSpeedPerLevel", 0.5, 0.0, 100.0);
         TOUGHNESS_PER_LEVEL = b.comment("Toughness bonus per level, as a fraction of the piece's own toughness.")
                 .defineInRange("toughnessPerLevel", 0.25, 0.0, 100.0);
         b.pop();

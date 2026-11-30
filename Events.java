@@ -71,6 +71,22 @@ public final class Events {
         return sum;
     }
 
+    private static double factor(int level, double rate) {
+        if (level <= 0) return 0;
+        return Cfg.COMPOUND.get() ? Math.pow(1.0 + rate, level) - 1.0 : level * rate;
+    }
+
+    /** Fastest mining speed of a tool item (0 if it isn't a tool). Works for modded tools. */
+    private static double toolSpeed(ItemStack s) {
+        var tool = s.get(net.minecraft.core.component.DataComponents.TOOL);
+        if (tool == null) return 0;
+        double best = 0;
+        for (var r : tool.rules()) {
+            if (r.speed().isPresent()) best = Math.max(best, r.speed().get());
+        }
+        return best;
+    }
+
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent e) {
         ModData d = e.getItemStack().get(ReforgedLeveling.DATA.get());
@@ -87,15 +103,17 @@ public final class Events {
         if (c.kind() == Mods.Kind.WEAPON) {
             add(e, Attributes.ATTACK_DAMAGE, "damage", (def == null ? 0 : def.dmg()), mul, g);
             // Each level adds this % of the weapon's own damage (as shown in its tooltip: base + the player's 1).
-            add(e, Attributes.ATTACK_DAMAGE, "level_damage", level * Cfg.DAMAGE_PER_LEVEL.get() * (base(e, Attributes.ATTACK_DAMAGE) + 1.0), addv, g);
+            add(e, Attributes.ATTACK_DAMAGE, "level_damage", factor(level, Cfg.DAMAGE_PER_LEVEL.get()) * (base(e, Attributes.ATTACK_DAMAGE) + 1.0), addv, g);
+            double toolSpeed = toolSpeed(e.getItemStack());
+            if (toolSpeed > 0) add(e, Attributes.MINING_EFFICIENCY, "level_mining", factor(level, Cfg.MINING_PER_LEVEL.get()) * toolSpeed, addv, g);
             if (def != null) {
                 add(e, Attributes.ATTACK_SPEED, "speed", def.spd(), mul, g);
                 add(e, Attributes.ATTACK_KNOCKBACK, "knockback", def.kb(), addv, g);
                 add(e, Attributes.ENTITY_INTERACTION_RANGE, "reach", def.reach(), addv, g);
             }
         } else {
-            add(e, Attributes.ARMOR, "armor", (def == null ? 0 : def.armor()) + level * Cfg.ARMOR_PER_LEVEL.get() * base(e, Attributes.ARMOR), addv, g);
-            add(e, Attributes.ARMOR_TOUGHNESS, "toughness", (def == null ? 0 : def.tough()) + level * Cfg.TOUGHNESS_PER_LEVEL.get() * base(e, Attributes.ARMOR_TOUGHNESS), addv, g);
+            add(e, Attributes.ARMOR, "armor", (def == null ? 0 : def.armor()) + factor(level, Cfg.ARMOR_PER_LEVEL.get()) * base(e, Attributes.ARMOR), addv, g);
+            add(e, Attributes.ARMOR_TOUGHNESS, "toughness", (def == null ? 0 : def.tough()) + factor(level, Cfg.TOUGHNESS_PER_LEVEL.get()) * base(e, Attributes.ARMOR_TOUGHNESS), addv, g);
             if (def != null) {
                 add(e, Attributes.MAX_HEALTH, "health", def.hp(), addv, g);
                 add(e, Attributes.MOVEMENT_SPEED, "move", def.move(), mul, g);
