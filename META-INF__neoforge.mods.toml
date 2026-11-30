@@ -4,7 +4,7 @@ license="MIT"
 
 [[mods]]
 modId="reforgedleveling"
-version="1.5.0"
+version="1.5.1"
 displayName="Reforged Leveling"
 description='''
 Weapon and armor leveling plus Terraria-style modifiers (Legendary, Godly, Broken...) and reforging. Works on every weapon and armor piece, modded ones included.

@@ -40,7 +40,7 @@ public final class Cfg {
         b.pop();
         b.push("leveling");
         LEVELING = b.define("enabled", true);
-        MAX_LEVEL = b.defineInRange("maxLevel", 30, 1, 1000);
+        MAX_LEVEL = b.defineInRange("maxLevel", 10, 1, 1000);
         XP_BASE = b.comment("XP for level 1. Next levels need base * (level+1)^1.4.")
                 .defineInRange("xpBase", 40, 1, 100000);
         XP_PER_DAMAGE = b.comment("Weapon XP per point of damage dealt.")
@@ -53,8 +53,8 @@ public final class Cfg {
                 .defineInRange("damagePerLevel", 0.5, 0.0, 100.0);
         ARMOR_PER_LEVEL = b.comment("Armor bonus per level, as a fraction of the piece's own armor (0.25 = +25% of base per level).")
                 .defineInRange("armorPerLevel", 0.25, 0.0, 100.0);
-        COMPOUND = b.comment("false: each level adds rate x base (additive, 4 damage at 50% -> level 5 = 14). true: each level multiplies by (1+rate) (4 -> level 5 = 30.4). Compounding explodes at high levels, so lower maxLevel or the rates if you turn it on.")
-                .define("compoundLevels", false);
+        COMPOUND = b.comment("true: each level multiplies by (1+rate) (4 damage at 50% -> level 5 = 30.4). false: each level adds rate x base (additive, level 5 = 14). Compounding explodes at high levels, so lower maxLevel or the rates if you turn it on.")
+                .define("compoundLevels", true);
         MINING_PER_LEVEL = b.comment("Tools (anything with a mining speed): extra mining speed per level, as a fraction of the tool's own speed, same additive/compound rule as damage.")
                 .defineInRange("miningSpeedPerLevel", 0.5, 0.0, 100.0);
         TOUGHNESS_PER_LEVEL = b.comment("Toughness bonus per level, as a fraction of the piece's own toughness.")
