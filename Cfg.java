@@ -19,6 +19,10 @@ public final class Cfg {
     public static final ModConfigSpec.DoubleValue ARMOR_PER_LEVEL;
     public static final ModConfigSpec.DoubleValue TOUGHNESS_PER_LEVEL;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> BLACKLIST;
+    public static final ModConfigSpec.BooleanValue ENCHANT_SCALING;
+    public static final ModConfigSpec.IntValue ENCHANT_EVERY;
+    public static final ModConfigSpec.IntValue ENCHANT_CAP;
+    public static final ModConfigSpec.ConfigValue<List<? extends String>> ENCHANT_BLACKLIST;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -49,6 +53,14 @@ public final class Cfg {
                 .defineInRange("armorPerLevel", 0.25, 0.0, 100.0);
         TOUGHNESS_PER_LEVEL = b.comment("Toughness bonus per level, as a fraction of the piece's own toughness.")
                 .defineInRange("toughnessPerLevel", 0.25, 0.0, 100.0);
+        b.pop();
+        b.push("enchantScaling");
+        ENCHANT_SCALING = b.comment("Every N item levels the item's enchantment levels grow: x2 at the first milestone, then x3, x4... of the original (Looting III -> VI -> IX -> XII). Works on modded enchantments. Single-level enchants (Mending, Silk Touch) are skipped.")
+                .define("enabled", true);
+        ENCHANT_EVERY = b.defineInRange("everyLevels", 10, 1, 1000);
+        ENCHANT_CAP = b.comment("Never raise an enchantment above this level.").defineInRange("maxEnchantLevel", 30, 1, 255);
+        ENCHANT_BLACKLIST = b.comment("Enchantment ids that never scale, e.g. [\"minecraft:looting\", \"somemod:thing\"].")
+                .defineListAllowEmpty("blacklist", List.of(), () -> "", o -> o instanceof String);
         b.pop();
         BLACKLIST = b.comment("Item ids that never get modifiers or levels, e.g. [\"minecraft:turtle_helmet\"].")
                 .defineListAllowEmpty("blacklist", List.of(), () -> "", o -> o instanceof String);

@@ -23,6 +23,9 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.core.Holder;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import java.util.ArrayList;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -184,9 +187,34 @@ public final class Events {
         ModData n = Mods.addXp(d, amount);
         s.set(ReforgedLeveling.DATA.get(), n);
         if (n.level() > d.level()) {
+            scaleEnchants(s, d.level(), n.level());
             p.displayClientMessage(Component.literal(s.getHoverName().getString() + " reached level " + n.level() + "!")
                     .withStyle(ChatFormatting.YELLOW), true);
             p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.5f, 1.5f);
+        }
+    }
+
+
+    /**
+     * Milestone k (every N levels): enchantment levels go x2 at the first, then x3/2, x4/3 ...
+     * so the total is original x(k+1): Looting III -> VI -> IX -> XII. Works on any enchantment, modded included.
+     */
+    public static void scaleEnchants(ItemStack s, int from, int to) {
+        if (!Cfg.ENCHANT_SCALING.get()) return;
+        int every = Cfg.ENCHANT_EVERY.get();
+        int cap = Cfg.ENCHANT_CAP.get();
+        for (int k = from / every + 1; k <= to / every; k++) {
+            final int step = k;
+            EnchantmentHelper.updateEnchantments(s, m -> {
+                for (Holder<Enchantment> h : new ArrayList<>(m.keySet())) {
+                    String id = h.unwrapKey().map(key -> key.location().toString()).orElse("");
+                    if (Cfg.ENCHANT_BLACKLIST.get().contains(id)) continue;
+                    int cur = m.getLevel(h);
+                    if (h.value().getMaxLevel() <= 1) continue; // Mending, Silk Touch... nothing to scale
+                    int next = (int) Math.round(cur * (step + 1) / (double) step);
+                    m.set(h, Math.min(Math.max(next, cur), Math.max(cap, cur)));
+                }
+            });
         }
     }
 
