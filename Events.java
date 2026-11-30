@@ -56,6 +56,18 @@ public final class Events {
         e.addModifier(attr, new AttributeModifier(id(name, g), amount, op), g);
     }
 
+    /** The item's own base value of an attribute, so level bonuses are a percent of this item's stat. */
+    private static double base(ItemAttributeModifierEvent e, Holder<Attribute> attr) {
+        double sum = 0;
+        for (var en : e.getModifiers()) {
+            if (en.modifier().id().getNamespace().equals(ReforgedLeveling.ID)) continue;
+            if (en.attribute().value() == attr.value() && en.modifier().operation() == AttributeModifier.Operation.ADD_VALUE) {
+                sum += en.modifier().amount();
+            }
+        }
+        return sum;
+    }
+
     @SubscribeEvent
     public static void attributes(ItemAttributeModifierEvent e) {
         ModData d = e.getItemStack().get(ReforgedLeveling.DATA.get());
@@ -70,15 +82,17 @@ public final class Events {
         AttributeModifier.Operation mul = AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
         AttributeModifier.Operation addv = AttributeModifier.Operation.ADD_VALUE;
         if (c.kind() == Mods.Kind.WEAPON) {
-            add(e, Attributes.ATTACK_DAMAGE, "damage", (def == null ? 0 : def.dmg() * 10) + level * Cfg.DAMAGE_PER_LEVEL.get(), addv, g);
+            add(e, Attributes.ATTACK_DAMAGE, "damage", (def == null ? 0 : def.dmg()), mul, g);
+            // Each level adds this % of the weapon's own damage (as shown in its tooltip: base + the player's 1).
+            add(e, Attributes.ATTACK_DAMAGE, "level_damage", level * Cfg.DAMAGE_PER_LEVEL.get() * (base(e, Attributes.ATTACK_DAMAGE) + 1.0), addv, g);
             if (def != null) {
-                add(e, Attributes.ATTACK_SPEED, "speed", def.spd() * 1.6, addv, g);
+                add(e, Attributes.ATTACK_SPEED, "speed", def.spd(), mul, g);
                 add(e, Attributes.ATTACK_KNOCKBACK, "knockback", def.kb(), addv, g);
                 add(e, Attributes.ENTITY_INTERACTION_RANGE, "reach", def.reach(), addv, g);
             }
         } else {
-            add(e, Attributes.ARMOR, "armor", (def == null ? 0 : def.armor()) + level * Cfg.ARMOR_PER_LEVEL.get(), addv, g);
-            add(e, Attributes.ARMOR_TOUGHNESS, "toughness", (def == null ? 0 : def.tough()) + level * Cfg.TOUGHNESS_PER_LEVEL.get(), addv, g);
+            add(e, Attributes.ARMOR, "armor", (def == null ? 0 : def.armor()) + level * Cfg.ARMOR_PER_LEVEL.get() * base(e, Attributes.ARMOR), addv, g);
+            add(e, Attributes.ARMOR_TOUGHNESS, "toughness", (def == null ? 0 : def.tough()) + level * Cfg.TOUGHNESS_PER_LEVEL.get() * base(e, Attributes.ARMOR_TOUGHNESS), addv, g);
             if (def != null) {
                 add(e, Attributes.MAX_HEALTH, "health", def.hp(), addv, g);
                 add(e, Attributes.MOVEMENT_SPEED, "move", def.move(), mul, g);

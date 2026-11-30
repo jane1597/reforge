@@ -43,12 +43,12 @@ public final class Cfg {
                 .defineInRange("killXpPerMaxHealth", 1.0, 0.0, 1000.0);
         ARMOR_XP_PER_DAMAGE = b.comment("Armor XP per point of damage taken by the wearer.")
                 .defineInRange("armorXpPerDamage", 1.5, 0.0, 1000.0);
-        DAMAGE_PER_LEVEL = b.comment("Flat weapon damage added per level (0.5 = +0.5 damage per level).")
+        DAMAGE_PER_LEVEL = b.comment("Each level adds this fraction of the weapon's own damage (0.5 = +50% of base per level, not compounding: 12 damage -> +6 per level).")
                 .defineInRange("damagePerLevel", 0.5, 0.0, 100.0);
-        ARMOR_PER_LEVEL = b.comment("Flat armor points added per armor level.")
-                .defineInRange("armorPerLevel", 0.25, 0.0, 10.0);
-        TOUGHNESS_PER_LEVEL = b.comment("Armor toughness per armor level.")
-                .defineInRange("toughnessPerLevel", 0.1, 0.0, 10.0);
+        ARMOR_PER_LEVEL = b.comment("Armor bonus per level, as a fraction of the piece's own armor (0.25 = +25% of base per level).")
+                .defineInRange("armorPerLevel", 0.25, 0.0, 100.0);
+        TOUGHNESS_PER_LEVEL = b.comment("Toughness bonus per level, as a fraction of the piece's own toughness.")
+                .defineInRange("toughnessPerLevel", 0.25, 0.0, 100.0);
         b.pop();
         BLACKLIST = b.comment("Item ids that never get modifiers or levels, e.g. [\"minecraft:turtle_helmet\"].")
                 .defineListAllowEmpty("blacklist", List.of(), () -> "", o -> o instanceof String);
