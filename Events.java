@@ -108,7 +108,7 @@ public final class Events {
             if (toolSpeed > 0) add(e, Attributes.MINING_EFFICIENCY, "level_mining", factor(level, Cfg.MINING_PER_LEVEL.get()) * toolSpeed, addv, g);
             if (def != null) {
                 add(e, Attributes.ATTACK_SPEED, "speed", def.spd(), mul, g);
-                add(e, Attributes.ATTACK_KNOCKBACK, "knockback", def.kb(), addv, g);
+                add(e, Attributes.ATTACK_KNOCKBACK, "knockback", def.kb(), mul, g);
                 add(e, Attributes.ENTITY_INTERACTION_RANGE, "reach", def.reach(), addv, g);
             }
         } else {
