@@ -1,13 +1,25 @@
 # Reforged Leveling (NeoForge 1.21.1)
 
-Our own take on weapon leveling, plus Terraria-style modifiers. Works on ANY weapon or armor piece, modded ones too:
-an item counts as a weapon if it gives attack damage in the main hand, and as armor if it gives armor in an armor slot.
+A Minecraft weapon/armor leveling mod with Terraria-inspired reforging prefixes.
 
-* Modifiers: every unmodified weapon/armor in your inventory rolls one (Legendary, Godly, Keen, Broken, Warding, Lucky...). Shown in the tooltip name.
-* Leveling: weapons earn XP from damage and kills, armor earns XP from damage taken. Each level adds: +50% of the weapon's base damage per level (12 damage -> +6 each level), +25% of the piece's base armor and toughness per level.
-* Reforge: anvil, item on the left + Reforge Stone on the right, costs XP levels. Re-rolls the modifier, keeps the level.
-* Reforge Stone recipe: gold ingot + lapis lazuli + amethyst shard (shapeless).
-* Config: config/reforgedleveling-common.toml (odds, costs, level curve, blacklist).
-* Ops: /reforgedleveling reroll | set <name> | level <n> | list  (acts on the held item).
-* Enchant scaling: every 10 item levels the item's enchantments grow (x2, then x3, x4 of the original, e.g. Looting III -> VI -> IX -> XII). Works for modded enchantments, capped at level 30, blacklist in config. Applies when the milestone is reached by gaining XP (not by /reforgedleveling level).
-* Tools (anything with a mining speed) also get extra mining speed per level. Config `compoundLevels=true` makes levels multiply instead of add.
+## Prefixes and reforging
+- Weapons use a Terraria-inspired pool of positive, negative, and mixed prefixes: Godly, Demonic, Ruthless, Keen, Broken, Shoddy, Deadly, Quick, and more.
+- Weapon damage, attack speed, critical chance, and knockback prefix effects are percentage-based where applicable. For example, Godly gives +15% damage, +5% critical chance, and +15% knockback; Broken gives -30% damage and -20% knockback.
+- Initial weapon rolls have a configurable chance to receive no prefix (25% by default). Bad weapon prefixes have Terraria-style initial-roll mercy (a 2/3 chance to be discarded).
+- Reforging at an anvil with a Reforge Stone always gives a different prefix and keeps the item's level and XP.
+- Armor has its own separate custom pool with defense, toughness, health, movement speed, knockback resistance, and luck effects. Terraria does not apply weapon prefixes to armor, so this is a Minecraft-specific extension.
+
+## Item leveling
+- Weapons gain XP from damage dealt and kills; armor gains XP from damage taken.
+- Each level adds a percentage of the item's own base damage, armor, toughness, and mining speed.
+- Percentage growth is additive by default: at +50% weapon damage per level, a weapon with 10 base damage gains +5 damage per level. Enable `compoundLevels` in the config for exponential growth instead.
+- Maximum level defaults to 10 and can be increased in the config (up to 1000).
+
+## Other features
+- Enchantments scale every 10 item levels (x2, then x3, x4 of the original), capped at level 30 by default. Single-level enchantments are skipped; blacklist supported.
+- Tools with mining speed gain extra mining speed per level.
+- Reforge Stone recipe: gold ingot + lapis lazuli + amethyst shard (shapeless).
+- Config: `config/reforgedleveling-common.toml`.
+- Commands (operator permission): `/reforgedleveling reroll`, `set <name>`, `level <n>`, and `list` (acts on the held item).
+
+This is Terraria-inspired, not a 1:1 port: Minecraft's item and attribute system differs, and the armor prefix pool is an added Minecraft feature.
