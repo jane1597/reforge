@@ -33,8 +33,8 @@ public final class Cfg {
                 .define("enabled", true);
         AUTO_ROLL = b.comment("Roll a modifier the first time an unmodified weapon/armor is in a player's inventory (crafted, looted, picked up).")
                 .define("autoRoll", true);
-        NO_MOD_CHANCE = b.comment("Chance an item rolls with no modifier at all.")
-                .defineInRange("noModifierChance", 0.15, 0.0, 1.0);
+        NO_MOD_CHANCE = b.comment("Chance an eligible item has no modifier on its initial inventory roll. Terraria uses a 25% no-prefix chance.")
+                .defineInRange("noModifierChance", 0.25, 0.0, 1.0);
         REFORGE_COST = b.comment("XP levels a reforge costs at the anvil (item + Reforge Stone).")
                 .defineInRange("reforgeLevelCost", 5, 1, 100);
         b.pop();
@@ -53,8 +53,8 @@ public final class Cfg {
                 .defineInRange("damagePerLevel", 0.5, 0.0, 100.0);
         ARMOR_PER_LEVEL = b.comment("Armor bonus per level, as a fraction of the piece's own armor (0.25 = +25% of base per level).")
                 .defineInRange("armorPerLevel", 0.25, 0.0, 100.0);
-        COMPOUND = b.comment("true: each level multiplies by (1+rate) (4 damage at 50% -> level 5 = 30.4). false: each level adds rate x base (additive, level 5 = 14). Compounding explodes at high levels, so lower maxLevel or the rates if you turn it on.")
-                .define("compoundLevels", true);
+        COMPOUND = b.comment("false: each level adds the configured percentage of the item base stat. true: compound growth (stronger and much faster at high levels).")
+                .define("compoundLevels", false);
         MINING_PER_LEVEL = b.comment("Tools (anything with a mining speed): extra mining speed per level, as a fraction of the tool's own speed, same additive/compound rule as damage.")
                 .defineInRange("miningSpeedPerLevel", 0.5, 0.0, 100.0);
         TOUGHNESS_PER_LEVEL = b.comment("Toughness bonus per level, as a fraction of the piece's own toughness.")
