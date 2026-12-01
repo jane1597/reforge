@@ -2,6 +2,7 @@ package com.reforgedleveling;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.RandomSource;
@@ -37,6 +38,8 @@ public final class Mods {
     }
 
     public static final List<Def> ALL = new ArrayList<>();
+    private static final Set<String> INITIAL_BAD_WEAPON_PREFIXES = Set.of(
+            "broken", "damaged", "shoddy", "weak", "slow", "sluggish", "lazy");
 
     private static void w(String id, String name, int wt, double dmg, double spd, double crit, double kb, double reach) {
         ALL.add(new Def(id, name, Kind.WEAPON, wt, dmg, spd, crit, kb, reach, 0, 0, 0, 0, 0, 0));
@@ -47,31 +50,38 @@ public final class Mods {
     }
 
     static {
-        // ---- weapons (dmg, spd, crit, kb, reach) ----
-        w("legendary", "Legendary", 1, 0.15, 0.10, 0.05, 0.30, 0.30);
-        w("godly", "Godly", 2, 0.15, 0.00, 0.05, 0.30, 0.15);
-        w("demonic", "Demonic", 3, 0.15, 0.00, 0.05, 0.00, 0.00);
-        w("ruthless", "Ruthless", 3, 0.18, -0.08, 0.00, 0.30, 0.00);
-        w("zealous", "Zealous", 4, 0.00, 0.00, 0.05, 0.00, 0.00);
-        w("superior", "Superior", 4, 0.10, 0.10, 0.03, 0.30, 0.00);
-        w("deadly", "Deadly", 4, 0.10, 0.10, 0.00, 0.00, 0.00);
-        w("savage", "Savage", 4, 0.10, 0.00, 0.00, 0.30, 0.25);
-        w("sharp", "Sharp", 6, 0.15, 0.00, 0.00, 0.00, 0.00);
-        w("keen", "Keen", 6, 0.00, 0.00, 0.03, 0.00, 0.00);
-        w("hasty", "Hasty", 6, 0.00, 0.10, 0.00, 0.00, 0.00);
-        w("forceful", "Forceful", 6, 0.00, 0.00, 0.00, 0.40, 0.00);
-        w("large", "Large", 6, 0.00, 0.00, 0.00, 0.00, 0.30);
-        w("strong", "Strong", 5, 0.00, 0.00, 0.00, 0.30, 0.00);
-        w("unpleasant", "Unpleasant", 5, 0.05, 0.00, 0.00, 0.30, 0.00);
-        w("quick", "Quick", 5, 0.00, 0.07, 0.00, 0.00, 0.00);
-        w("shoddy", "Shoddy", 5, -0.10, 0.00, 0.00, -0.20, 0.00);
-        w("dull", "Dull", 5, 0.00, -0.15, 0.00, 0.00, 0.00);
-        w("sluggish", "Sluggish", 5, 0.00, -0.10, 0.00, 0.00, -0.15);
-        w("damaged", "Damaged", 5, -0.15, 0.00, 0.00, 0.00, 0.00);
-        w("annoying", "Annoying", 4, -0.20, -0.20, 0.00, 0.00, 0.00);
-        w("broken", "Broken", 3, -0.30, 0.00, 0.00, -0.30, -0.20);
+        // Terraria-inspired universal/common weapon prefixes.
+        // Damage, speed, critical chance and knockback are fractions (0.10 = +10%).
+        // This project applies a shared weapon pool because Minecraft does not expose
+        // Terraria's weapon-class eligibility rules in a loader-independent way.
+        w("keen", "Keen", 1, 0.00, 0.00, 0.03, 0.00, 0.00);
+        w("superior", "Superior", 1, 0.10, 0.00, 0.03, 0.10, 0.00);
+        w("forceful", "Forceful", 1, 0.00, 0.00, 0.00, 0.15, 0.00);
+        w("broken", "Broken", 1, -0.30, 0.00, 0.00, -0.20, 0.00);
+        w("damaged", "Damaged", 1, -0.15, 0.00, 0.00, 0.00, 0.00);
+        w("shoddy", "Shoddy", 1, -0.10, 0.00, 0.00, -0.15, 0.00);
+        w("hurtful", "Hurtful", 1, 0.10, 0.00, 0.00, 0.00, 0.00);
+        w("strong", "Strong", 1, 0.00, 0.00, 0.00, 0.15, 0.00);
+        w("unpleasant", "Unpleasant", 1, 0.05, 0.00, 0.00, 0.15, 0.00);
+        w("weak", "Weak", 1, 0.00, 0.00, 0.00, -0.20, 0.00);
+        w("ruthless", "Ruthless", 1, 0.18, 0.00, 0.00, -0.10, 0.00);
+        w("godly", "Godly", 1, 0.15, 0.00, 0.05, 0.15, 0.00);
+        w("demonic", "Demonic", 1, 0.15, 0.00, 0.05, 0.00, 0.00);
+        w("zealous", "Zealous", 1, 0.00, 0.00, 0.05, 0.00, 0.00);
+        w("quick", "Quick", 1, 0.00, 0.10, 0.00, 0.00, 0.00);
+        w("deadly", "Deadly", 1, 0.10, 0.10, 0.00, 0.00, 0.00);
+        w("agile", "Agile", 1, 0.00, 0.10, 0.03, 0.00, 0.00);
+        w("nimble", "Nimble", 1, 0.00, 0.05, 0.00, 0.00, 0.00);
+        w("murderous", "Murderous", 1, 0.07, 0.06, 0.03, 0.00, 0.00);
+        w("slow", "Slow", 1, 0.00, -0.15, 0.00, 0.00, 0.00);
+        w("sluggish", "Sluggish", 1, 0.00, -0.20, 0.00, 0.00, 0.00);
+        w("lazy", "Lazy", 1, 0.00, -0.08, 0.00, 0.00, 0.00);
+        w("annoying", "Annoying", 1, -0.20, -0.15, 0.00, 0.00, 0.00);
+        w("nasty", "Nasty", 1, 0.05, 0.10, 0.02, -0.10, 0.00);
+        w("sharp", "Sharp", 1, 0.15, 0.00, 0.00, 0.00, 0.00);
 
-        // ---- armor (armor, toughness, hp, move, kbres, luck) ----
+        // Separate custom armor pool. Terraria does not prefix armor itself;
+        // these are Minecraft armor-focused equivalents inspired by accessory stats.
         a("paragon", "Paragon", 1, 3.0, 2.0, 4.0, 0.05, 0.10, 0.5);
         a("bulwark", "Bulwark", 2, 3.0, 2.0, 0.0, 0.00, 0.10, 0.0);
         a("warding", "Warding", 3, 2.5, 1.0, 0.0, 0.00, 0.00, 0.0);
@@ -146,7 +156,14 @@ public final class Mods {
         for (Def d : ALL) {
             if (d.kind() != kind || d.id().equals(exclude)) continue;
             x -= d.weight();
-            if (x < 0) return d.id();
+            if (x < 0) {
+                // Terraria's initial-roll mercy rule suppresses most bad weapon prefixes.
+                // Reforging (allowNone=false) can still roll every prefix.
+                if (allowNone && kind == Kind.WEAPON
+                        && INITIAL_BAD_WEAPON_PREFIXES.contains(d.id())
+                        && r.nextDouble() < (2.0 / 3.0)) return "none";
+                return d.id();
+            }
         }
         return "none";
     }
